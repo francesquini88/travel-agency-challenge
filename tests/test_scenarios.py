@@ -3,9 +3,9 @@ from unittest.mock import patch
 import pytest
 from fastapi import HTTPException
 
+from app.models import Batch
 from partners.scenarios import Scenario, apply_scenario, configure, reset
 from scripts.generate_batch import generate
-from app.models import Batch
 
 
 def test_generated_batch():

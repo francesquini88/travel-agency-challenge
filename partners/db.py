@@ -1,5 +1,6 @@
 import os
-from sqlalchemy import create_engine, MetaData, Table, Column, Integer, String, JSON, ForeignKey
+
+from sqlalchemy import JSON, Column, ForeignKey, Integer, MetaData, Table, create_engine
 
 engine = create_engine(os.getenv(
     "DATABASE_URL", "postgresql+psycopg://travel:travel@localhost:5432/travel"

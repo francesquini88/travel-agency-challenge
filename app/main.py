@@ -1,7 +1,8 @@
 import httpx
 from fastapi import FastAPI, HTTPException
-from app.models import Batch
+
 from app.adapters import PartnerAdapters
+from app.models import Batch
 
 app = FastAPI(title="Travel Agency Imports")
 
@@ -14,7 +15,7 @@ def health():
 @app.post("/imports", status_code=201)
 def import_batch(batch: Batch):
     adapters = PartnerAdapters()
-    counts = dict(trips=0, reservations=0, travelers=0, tours=0, accommodations=0)
+    counts = {"trips": 0, "reservations": 0, "travelers": 0, "tours": 0, "accommodations": 0}
     try:
         agency_id = adapters.agency({"identificacao": batch.agencia.identificacao})
         for trip in batch.agencia.viagens:

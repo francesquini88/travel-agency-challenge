@@ -1,7 +1,8 @@
 from fastapi import FastAPI, HTTPException
 from sqlalchemy.exc import IntegrityError
+
+from partners.db import accommodations, agencies, engine, reservations, tours, travelers, trips
 from partners.scenarios import apply_scenario, router
-from partners.db import engine, agencies, trips, reservations, travelers, tours, accommodations
 
 app = FastAPI(title="Specialized Travel Services")
 app.include_router(router)

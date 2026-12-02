@@ -1,4 +1,5 @@
 from alembic import context
+
 from partners.db import engine, metadata
 
 if context.is_offline_mode():
