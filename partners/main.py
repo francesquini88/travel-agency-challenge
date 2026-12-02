@@ -1,9 +1,10 @@
-import time
 from fastapi import FastAPI, HTTPException
 from sqlalchemy.exc import IntegrityError
+from partners.scenarios import apply_scenario, router
 from partners.db import engine, agencies, trips, reservations, travelers, tours, accommodations
 
 app = FastAPI(title="Specialized Travel Services")
+app.include_router(router)
 
 
 @app.get("/health")
@@ -12,7 +13,7 @@ def health():
 
 
 def save(table, payload, parent=None):
-    time.sleep(0.15)
+    apply_scenario(table.name)
     values = {"payload": payload}
     if parent:
         if parent not in payload:

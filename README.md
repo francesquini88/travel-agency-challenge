@@ -34,3 +34,21 @@ uv run pytest
 Para encerrar o ambiente: `docker compose down`. Para remover também os dados locais: `docker compose down -v`.
 
 Os dados de exemplo são fictícios. Ambiente exclusivo para desenvolvimento local.
+
+
+## Gerar dados de exemplo
+
+Com Python instalado, execute:
+
+```bash
+python scripts/generate_batch.py --trips 2 --reservations 3 --travelers 2 --hotels 0
+```
+
+O arquivo `examples/generated.json` pode ser enviado ao mesmo endpoint de importação.
+Para visualizar os serviços: `docker compose ps`. Para acompanhar os logs: `docker compose logs -f api partners`.
+
+No PowerShell, também é possível importar o exemplo com:
+
+```powershell
+Invoke-RestMethod -Method Post -Uri "http://localhost:8000/imports" -ContentType "application/json" -InFile "examples/batch.json"
+```

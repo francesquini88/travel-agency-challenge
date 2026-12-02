@@ -27,3 +27,16 @@ def test_import():
 
 def test_invalid_batch():
     assert client.post("/imports", json={}).status_code == 422
+
+
+def test_no_accommodations():
+    payload = json.loads(Path("examples/batch.json").read_text())
+    payload["agencia"]["viagens"][0]["reservas"][0]["hospedagens"] = []
+    with patch("app.main.PartnerAdapters") as factory:
+        adapter = factory.return_value
+        for name in ["agency", "trip", "reservation", "traveler", "tour"]:
+            getattr(adapter, name).return_value = 1
+        response = client.post("/imports", json=payload)
+        assert response.status_code == 201
+        assert response.json()["counts"]["accommodations"] == 0
+        adapter.accommodation.assert_not_called()
