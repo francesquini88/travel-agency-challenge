@@ -1,0 +1,22 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install uv
+      - run: uv sync
+      - run: uv run pytest
+      - run: uv run ruff check .
+      - run: docker compose up --build -d --wait
+      - name: Smoke test import API
+        run: |
+          curl --fail -X POST http://localhost:8000/imports \
+            -H 'Content-Type: application/json' \
+            --data-binary @examples/batch.json
+      - if: always()
+        run: docker compose down -v
