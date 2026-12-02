@@ -1,0 +1,49 @@
+{
+  "agencia": {
+    "identificacao": "AGENCIA-001",
+    "viagens": [
+      {
+        "nomeViagem": "Férias em Florianópolis",
+        "reservas": [
+          {
+            "numeroReserva": "RESERVA-123",
+            "dataReserva": "15/01/2024",
+            "dataUltimaAtualizacao": "31/01/2024",
+            "valorInicial": 1200,
+            "valorAtual": 1500,
+            "situacao": "Confirmada",
+            "viajantes": [
+              {
+                "nome": "Viajante Exemplo",
+                "documento": "00000000000",
+                "papelNaReserva": "Responsável pela reserva",
+                "email": "viajante@example.com",
+                "telefone": "00000000000"
+              }
+            ],
+            "passeiosProgramados": [
+              {
+                "nomePasseio": "Passeio de barco",
+                "dataPasseio": "20/02/2024",
+                "participantes": [
+                  {
+                    "nome": "Viajante Exemplo",
+                    "documento": "00000000000",
+                    "papelNoPasseio": "Participante"
+                  }
+                ]
+              }
+            ],
+            "hospedagens": [
+              {
+                "nome": "Hotel Exemplo",
+                "numeroQuarto": "205",
+                "endereco": "Endereço fictício"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
